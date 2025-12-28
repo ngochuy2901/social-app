@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "317007262982",
+    "firebase_url": "https://facebook-3d4b9-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "facebook-3d4b9",
+    "storage_bucket": "facebook-3d4b9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:317007262982:android:1a0d4a76430734387a1a87",
+        "android_client_info": {
+          "package_name": "com.facebook_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxtcaFzh3xyO_g_wRDO_0LGkX-3xVy-lc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
