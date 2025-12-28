@@ -5,6 +5,7 @@ import android.util.Base64
 import com.facebook_mobile.data.model.AuthResponse
 import com.facebook_mobile.data.model.LoginRequest
 import com.facebook_mobile.data.model.User
+import com.facebook_mobile.data.service.RetrofitInstance
 import com.facebook_mobile.data.service.UserService
 import org.json.JSONObject
 import retrofit2.Call
@@ -38,36 +39,61 @@ class Auth(private val context: Context) {
     }
 
 
-    fun login(username: String, password: String, onResult: (Boolean) -> Unit) {
-        val retrofit = Retrofit.Builder()
-            .baseUrl("http://10.0.2.2:8080/") // localhost cho emulator
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
+//    fun login(username: String, password: String, onResult: (Boolean) -> Unit) {
+//        val retrofit = Retrofit.Builder()
+//            .baseUrl("http://10.0.2.2:8080/") // localhost cho emulator
+//            .addConverterFactory(GsonConverterFactory.create())
+//            .build()
+//
+//        val api = retrofit.create(UserService::class.java)
+//
+//        val request = LoginRequest(username, password)
+//
+//        api.login(request).enqueue(object : Callback<AuthResponse> {
+//            override fun onResponse(call: Call<AuthResponse>, response: Response<AuthResponse>) {
+//                if (response.isSuccessful) {
+//                    val token = response.body()?.token
+//                    // 👉 Lưu token vào SharedPreferences
+//                    context.getSharedPreferences("APP_PREFS", Context.MODE_PRIVATE)
+//                        .edit()
+//                        .putString("TOKEN", token)
+//                        .apply()
+//                    onResult(true)
+//                } else {
+//                    onResult(false)
+//                }
+//            }
+//
+//            override fun onFailure(call: Call<AuthResponse>, t: Throwable) {
+//                onResult(false)
+//            }
+//        })
+//    }
+fun login(username: String, password: String, onResult: (Boolean) -> Unit) {
+    val api = RetrofitInstance.userService   // 👈 DÙNG CHUNG
 
-        val api = retrofit.create(UserService::class.java)
+    val request = LoginRequest(username, password)
 
-        val request = LoginRequest(username, password)
-
-        api.login(request).enqueue(object : Callback<AuthResponse> {
-            override fun onResponse(call: Call<AuthResponse>, response: Response<AuthResponse>) {
-                if (response.isSuccessful) {
-                    val token = response.body()?.token
-                    // 👉 Lưu token vào SharedPreferences
-                    context.getSharedPreferences("APP_PREFS", Context.MODE_PRIVATE)
-                        .edit()
-                        .putString("TOKEN", token)
-                        .apply()
-                    onResult(true)
-                } else {
-                    onResult(false)
-                }
-            }
-
-            override fun onFailure(call: Call<AuthResponse>, t: Throwable) {
+    api.login(request).enqueue(object : Callback<AuthResponse> {
+        override fun onResponse(call: Call<AuthResponse>, response: Response<AuthResponse>) {
+            if (response.isSuccessful) {
+                val token = response.body()?.token
+                context.getSharedPreferences("APP_PREFS", Context.MODE_PRIVATE)
+                    .edit()
+                    .putString("TOKEN", token)
+                    .apply()
+                onResult(true)
+            } else {
                 onResult(false)
             }
-        })
-    }
+        }
+
+        override fun onFailure(call: Call<AuthResponse>, t: Throwable) {
+            onResult(false)
+        }
+    })
+}
+
 
     fun logout() {
         context.getSharedPreferences("APP_PREFS", Context.MODE_PRIVATE)

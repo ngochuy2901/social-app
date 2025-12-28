@@ -1,83 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profile_container"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".ui.fragment.ProfileFragment">
+    android:layout_height="match_parent">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="20sp"
-        android:orientation="vertical">
+        android:layout_height="match_parent">
 
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:orientation="vertical">
 
+            <!-- AVATAR -->
             <androidx.cardview.widget.CardView
-                android:layout_width="130sp"
-                android:layout_height="130sp"
-                android:layout_centerHorizontal="true"
-                app:cardCornerRadius="100sp">
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_gravity="center"
+                app:cardCornerRadius="70dp"
+                app:cardElevation="6dp">
 
                 <ImageView
                     android:id="@+id/avata_user"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent" />
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/icon_profile"/>
             </androidx.cardview.widget.CardView>
 
+            <!-- FULL NAME -->
+            <TextView
+                android:id="@+id/fullname"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Full name"
+                android:textAlignment="center"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
+
+            <!-- INFO CARD -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/textview_phone_number"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableStart="@drawable/icon_phonenumber"
+                        android:drawablePadding="8dp"
+                        android:text="Số điện thoại"/>
+
+                    <TextView
+                        android:id="@+id/textview_email"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:drawableStart="@drawable/icon_email"
+                        android:drawablePadding="8dp"
+                        android:text="Email"/>
+
+                    <TextView
+                        android:id="@+id/textview_birthday"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:drawableStart="@drawable/icon_date_of_birth"
+                        android:drawablePadding="8dp"
+                        android:text="Ngày sinh"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- POSTS -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/list_post"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:nestedScrollingEnabled="false"/>
+
+            <!-- LOGOUT -->
             <Button
                 android:id="@+id/btn_logout"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentTop="true"
-                android:layout_alignParentRight="true"
-                android:layout_gravity="right|end"
-                android:text="Đăng xuất" />
-        </RelativeLayout>
+                android:layout_marginTop="20dp"
+                android:text="Đăng xuất"
+                android:backgroundTint="#E53935"
+                android:textColor="@android:color/white"/>
 
-        <TextView
-            android:id="@+id/fullname"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Full name"
-            android:textAlignment="center"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
 
-        <TextView
-            android:id="@+id/textview_phone_number"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:drawableStart="@drawable/icon_phonenumber"
-            android:text="Số điện thoại" />
-
-        <TextView
-            android:id="@+id/textview_email"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:drawableStart="@drawable/icon_email"
-            android:text="Email" />
-
-        <TextView
-            android:id="@+id/textview_birthday"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:drawableStart="@drawable/icon_date_of_birth"
-            android:text="Ngày sinh" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:layout_marginTop="5sp"
-            android:id="@+id/list_post"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false">
-
-        </androidx.recyclerview.widget.RecyclerView>
-
-    </LinearLayout>
-
-
-</FrameLayout>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

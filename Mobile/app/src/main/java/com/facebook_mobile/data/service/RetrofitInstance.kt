@@ -8,10 +8,10 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitInstance {
     //server máy ảo
-//    private const val BASE_URL = "http://10.0.2.2:8080/api/"
+    private const val BASE_URL = "http://10.0.2.2:8080/"
     //server máy thật
 //    private const val BASE_URL = "https://172.29.96.1:443/api/"
-    private const val BASE_URL = "http://172.17.0.1:8080/api/"
+//    private const val BASE_URL = "http://172.17.0.1:8080/api/"
     private lateinit var appContext: Context
 
     fun init(context: Context) {

@@ -41,7 +41,6 @@ class UploadUserAvatarActivity : AppCompatActivity() {
         init()
         onClickSetup()
         checkPermission()
-//        imageSetup()
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -100,8 +99,6 @@ class UploadUserAvatarActivity : AppCompatActivity() {
         }
     }
 
-
-
     private fun checkPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (checkSelfPermission(Manifest.permission.READ_MEDIA_IMAGES)
@@ -125,8 +122,6 @@ class UploadUserAvatarActivity : AppCompatActivity() {
             }
         }
     }
-
-
     override fun onRequestPermissionsResult(
         requestCode: Int,
         permissions: Array<out String>,
@@ -149,8 +144,6 @@ class UploadUserAvatarActivity : AppCompatActivity() {
         }
         return file
     }
-
-
     fun getAllImages(context: Context): List<String> {
         val imageList = mutableListOf<String>()
 
@@ -177,6 +170,4 @@ class UploadUserAvatarActivity : AppCompatActivity() {
         }
         return imageList
     }
-
-
 }

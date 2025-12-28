@@ -14,7 +14,7 @@ import java.util.Optional;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/api/reaction")
+@RequestMapping("/reaction")
 public class ReactionController {
     private final ReactionService reactionService;
 

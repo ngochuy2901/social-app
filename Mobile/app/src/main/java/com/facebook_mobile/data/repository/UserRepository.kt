@@ -21,11 +21,7 @@ class UserRepository(private val userService: UserService) {
     }
 
     suspend fun loadUserProfile(): User? {
-        return try {
-            userService.loadUserProfile()
-        } catch (e: Exception) {
-            null
-        }
+        val response = userService.loadUserProfile()
+        return if (response.isSuccessful) response.body() else null
     }
-
 }

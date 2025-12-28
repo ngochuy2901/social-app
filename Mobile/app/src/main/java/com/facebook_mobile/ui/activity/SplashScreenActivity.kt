@@ -16,8 +16,8 @@ class SplashScreenActivity : AppCompatActivity() {
     private val SPLASH_DELAY: Long = 2000 // 2 giây\
     private lateinit var auth: Auth
     override fun onCreate(savedInstanceState: Bundle?) {
-        RetrofitInstance.init(this)
         super.onCreate(savedInstanceState)
+        RetrofitInstance.init(this)
         enableEdgeToEdge()
         setContentView(R.layout.activity_splash_screen)
         Handler(Looper.getMainLooper()).postDelayed({

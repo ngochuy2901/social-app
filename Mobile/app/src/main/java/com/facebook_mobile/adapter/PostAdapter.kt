@@ -45,57 +45,72 @@ class PostAdapter(
 
     override fun onBindViewHolder(holder: PostViewHolder, position: Int) {
         val post = postList[position]
-//        val user: User = RetrofitInstance.userService.getUserById(post.userId)
-//        holder.textviewUserFullName.text = user.fullName
-        if(holder.auth.getUserId() != post.userId) {
+
+        if (holder.auth.getUserId() != post.userId) {
             holder.imageButtonMenu.visibility = View.INVISIBLE
+        } else {
+            holder.imageButtonMenu.visibility = View.VISIBLE
         }
+
         holder.content.text = post.content
-        //load ảnh
-        Glide.with(holder.itemView.context)
-            .load(post.mediaUrls?.firstOrNull())
-            .placeholder(R.drawable.ic_launcher_background)
-            .into(holder.imageViewPost)
+
+        // ===== XỬ LÝ ẢNH POST =====
+        val imageUrl = post.mediaUrls?.firstOrNull()
+
+        if (!imageUrl.isNullOrEmpty()) {
+            holder.imageViewPost.visibility = View.VISIBLE
+            Glide.with(holder.itemView.context)
+                .load(imageUrl)
+                .placeholder(R.drawable.ic_launcher_background)
+                .into(holder.imageViewPost)
+        } else {
+            holder.imageViewPost.visibility = View.GONE
+        }
+        // ==========================
+
         onLoadReactionCount(post.id!!) { countReactions ->
             holder.textViewNumberOfReaction.text = countReactions.first.toString()
         }
-        //thích
+
         holder.textviewReaction.setOnClickListener {
-            val reaction = Reaction(userId = holder.auth.getUserId(), postId = post.id!!)
-            //cần bắn sự kiện ra ngoài
+            val reaction = Reaction(
+                userId = holder.auth.getUserId(),
+                postId = post.id!!
+            )
             onReactionClick(reaction)
+
             onLoadReactionCount(post.id!!) { result ->
                 holder.textViewNumberOfReaction.text = result.first.toString()
-                if (result.second) {
-                    holder.textviewReaction.setTextColor(Color.parseColor("#2196F3"))
-                } else {
-                    holder.textviewReaction.setTextColor(Color.parseColor("#000000"))
-                }
+                holder.textviewReaction.setTextColor(
+                    if (result.second)
+                        Color.parseColor("#2196F3")
+                    else
+                        Color.parseColor("#000000")
+                )
             }
         }
-        //click vào bình luận
+
         holder.textviewComment.setOnClickListener {
             val dialog = PostDialogFragment()
             val args = Bundle()
-            args.putLong("postId", post.id!!)  // <-- Truyền postId
+            args.putLong("postId", post.id!!)
             args.putSerializable("post", post)
             dialog.arguments = args
-            dialog.show((it.context as MainActivity).supportFragmentManager, "message")
+            dialog.show(
+                (it.context as MainActivity).supportFragmentManager,
+                "message"
+            )
         }
-        //click vào menu
+
         holder.imageButtonMenu.setOnClickListener { view ->
             val popup = PopupMenu(view.context, view)
             popup.menuInflater.inflate(R.menu.post_menu_options, popup.menu)
 
             popup.setOnMenuItemClickListener { item ->
                 when (item.itemId) {
-                    R.id.action_edit -> {
-
-                        true
-                    }
+                    R.id.action_edit -> true
                     R.id.action_delete -> {
                         onDeleteClick?.invoke(post)
-                        true
                         true
                     }
                     else -> false
@@ -104,6 +119,7 @@ class PostAdapter(
             popup.show()
         }
     }
+
 
     fun removePost(post: Post) {
         val index = postList.indexOf(post)

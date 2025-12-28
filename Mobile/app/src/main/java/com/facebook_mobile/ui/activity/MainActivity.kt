@@ -6,13 +6,18 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
 import com.facebook_mobile.R
 import com.facebook_mobile.adapter.HomeAdapter
+import com.facebook_mobile.data.model.User
+import com.facebook_mobile.data.repository.UserRepository
+import com.facebook_mobile.data.service.RetrofitInstance
 import com.facebook_mobile.ui.fragment.MessageDialogFragment
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import com.google.firebase.FirebaseApp
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     lateinit var tabLayout: TabLayout
@@ -29,7 +34,6 @@ class MainActivity : AppCompatActivity() {
         }
         fetchAdapter()
     }
-
     fun fetchAdapter() {
         val adapter = HomeAdapter(this)
         viewPager.adapter = adapter
@@ -49,7 +53,6 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         init()
-//        startActivity(Intent(this, HomeActivity::class.java))
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)
         ) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())

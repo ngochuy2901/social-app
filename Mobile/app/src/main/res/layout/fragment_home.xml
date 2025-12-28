@@ -1,63 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".ui.fragment.HomeFragment">
+    tools:context=".ui.fragment.HomeFragment"
+    android:id="@+id/swipe_refresh">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-        <LinearLayout
-            android:id="@+id/post_composer"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            app:layout_constraintTop_toTopOf="parent"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="70sp"
-            android:showDividers="middle"
-            android:dividerPadding="10sp">
-            <androidx.cardview.widget.CardView
-                app:cardCornerRadius="60sp"
-                android:layout_width="60sp"
-                android:layout_height="60sp">
-                <ImageView
-                    android:id="@+id/avata_user"
-                    android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <LinearLayout
+                android:id="@+id/post_composer"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_width="match_parent"
+                android:layout_height="70sp"
+                android:showDividers="middle"
+                android:dividerPadding="10sp">
+                <androidx.cardview.widget.CardView
+                    app:cardCornerRadius="60sp"
+                    android:layout_width="60sp"
+                    android:layout_height="60sp">
+                    <ImageView
+                        android:id="@+id/avata_user"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"/>
+                </androidx.cardview.widget.CardView>
+                <Button
+                    android:id="@+id/btn_new_post"
+                    android:text="Bạn đang nghĩ gì?"
+                    android:textColor="#000000"
+                    android:layout_width="0dp"
+                    android:backgroundTint="#ffffff"
+                    android:layout_weight="1"
                     android:layout_height="match_parent"/>
-            </androidx.cardview.widget.CardView>
-            <Button
-                android:id="@+id/btn_new_post"
-                android:text="Bạn đang nghĩ gì?"
-                android:textColor="#000000"
-                android:layout_width="0dp"
-                android:backgroundTint="#ffffff"
-                android:layout_weight="1"
-                android:layout_height="match_parent"/>
-            <ImageButton
-                android:src="@drawable/icon_image"
-                android:layout_width="50sp"
-                android:layout_height="60sp"/>
-        </LinearLayout>
+                <ImageButton
+                    android:src="@drawable/icon_image"
+                    android:layout_width="50sp"
+                    android:layout_height="60sp"/>
+            </LinearLayout>
 
-<!--        <androidx.recyclerview.widget.RecyclerView-->
-<!--            android:id="@+id/recycleview_story"-->
-<!--            android:orientation="horizontal"-->
-<!--            app:layout_constraintTop_toBottomOf="@+id/post_composer"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="150sp"-->
-<!--            android:layout_margin="10sp">-->
-<!--        </androidx.recyclerview.widget.RecyclerView>-->
+            <androidx.recyclerview.widget.RecyclerView
+                android:orientation="horizontal"
+                android:id="@+id/recycleview_post"
+                app:layout_constraintTop_toBottomOf="@+id/post_composer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+            </androidx.recyclerview.widget.RecyclerView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:orientation="horizontal"
-            android:id="@+id/recycleview_post"
-            app:layout_constraintTop_toBottomOf="@+id/post_composer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-        </androidx.recyclerview.widget.RecyclerView>
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-</ScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

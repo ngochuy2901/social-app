@@ -13,7 +13,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 @RestController
-@RequestMapping("/api/media")
+@RequestMapping("/media")
 public class MediaController {
 
     private final String UPLOAD_DIR = "uploads/";

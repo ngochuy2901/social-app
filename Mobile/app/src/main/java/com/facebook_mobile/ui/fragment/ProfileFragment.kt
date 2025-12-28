@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.bumptech.glide.Glide
 import com.facebook_mobile.R
 import com.facebook_mobile.ui.activity.LoginActivity
@@ -23,12 +24,13 @@ import com.facebook_mobile.data.service.RetrofitInstance
 import com.facebook_mobile.data.repository.PostRepository
 import com.facebook_mobile.data.repository.ReactionRepository
 import com.facebook_mobile.data.repository.UserRepository
+import com.facebook_mobile.data.utils.Constants
 import com.facebook_mobile.ui.activity.UploadUserAvatarActivity
 import kotlinx.coroutines.launch
 
 
 class ProfileFragment : Fragment() {
-
+    lateinit var profileContainer : SwipeRefreshLayout
     lateinit var textviewPhoneNumber: TextView
     lateinit var textviewEmail: TextView
     lateinit var textviewBirthday: TextView
@@ -54,6 +56,7 @@ class ProfileFragment : Fragment() {
         postRepository = PostRepository(RetrofitInstance.postService)
         fullname = view.findViewById<TextView>(R.id.fullname)
         listPostView = view.findViewById<RecyclerView>(R.id.list_post)
+        profileContainer = view.findViewById<SwipeRefreshLayout>(R.id.profile_container)
 //        fetchPostView()
         loadUserProfile()
 
@@ -67,31 +70,32 @@ class ProfileFragment : Fragment() {
         avataUser.setOnClickListener {
             updateUserAvatar()
         }
+
+        profileContainer.setOnRefreshListener {
+            loadUserProfile()
+            profileContainer.isRefreshing = false
+        }
     }
 
     fun loadUserProfile() {
         lifecycleScope.launch {
             val user = userRepository.loadUserProfile()
-            Log.d("User info:", user.toString())
             if (user != null) {
-                fullname.text = user?.fullName.orEmpty()
-                textviewEmail.text = user?.email.orEmpty()
-                textviewPhoneNumber.text = user?.phoneNumber.orEmpty()
+                fullname.text = user?.fullName.toString()
+                textviewEmail.text = user?.email.toString()
+                textviewPhoneNumber.text = user?.phoneNumber.toString()
                 textviewBirthday.text = user?.dateOfBirth?.toString().orEmpty()
+                Glide.with(requireContext())
+                    .load(Constants.BASE_IMAGE_URL + user.profilePictureUrl)
+                    .placeholder(R.drawable.icon_profile)
+                    .centerCrop()
+                    .into(avataUser)
+                System.out.print("User avatar url:" + Constants.BASE_IMAGE_URL + user?.profilePictureUrl)
+                Log.d("User avatar url:", Constants.BASE_IMAGE_URL + user?.profilePictureUrl)
             } else {
                 Toast.makeText(requireContext(), "Unauthorized", Toast.LENGTH_SHORT).show()
             }
         }
-
-
-        //load info
-//        Glide.with(this)
-//            .load(token?.optString("profilepictureurl", ""))
-//            .into(avataUser)
-//        fullname.text = token?.optString("fullname", "")
-//        textviewEmail.text = token?.optString("email", "")
-//        textviewPhoneNumber.text = token?.optString("phonenumber", "") // optString an toàn
-//        textviewBirthday.text = token?.optString("birthday", "")
     }
 
     fun fetchPostView() {
@@ -160,5 +164,4 @@ class ProfileFragment : Fragment() {
         init(view)
         return view
     }
-
 }

@@ -64,4 +64,5 @@ dependencies {
     implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
     // https://mvnrepository.com/artifact/com.github.bumptech.glide/glide
     implementation("com.github.bumptech.glide:glide:5.0.4")
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
 }

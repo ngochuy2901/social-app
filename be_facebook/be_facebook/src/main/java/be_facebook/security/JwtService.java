@@ -1,5 +1,6 @@
 package be_facebook.security;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
@@ -15,21 +16,45 @@ public class JwtService {
     private final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
 
 
-    public String generateToken(Map<String, Object> claims) {
+    // Tạo token – CHỈ CÓ subject
+    public String generateToken(String username) {
         return Jwts.builder()
-                .setClaims(claims) // payload
-                .setIssuedAt(new Date()) // thời điểm tạo token
-                .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME)) // hết hạn
-                .signWith(key) // ký token
-                .compact(); // trả về chuỗi
+                .setSubject(username) // duy nhất
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME))
+                .signWith(key)
+                .compact();
     }
 
+    // Lấy username từ token
     public String extractUsername(String token) {
+        return extractAllClaims(token).getSubject();
+    }
+
+    // Validate token
+    public boolean isTokenValid(String token) {
+        try {
+            extractAllClaims(token);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private Claims extractAllClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(key)
                 .build()
                 .parseClaimsJws(token)
-                .getBody()
-                .getSubject();
+                .getBody();
     }
+
+    // Lấy token từ Authorization header
+    public String extractTokenFromAuthHeader(String authHeader) {
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            return authHeader.substring(7); // cắt "Bearer "
+        }
+        return null;
+    }
+
 }

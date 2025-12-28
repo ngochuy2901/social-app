@@ -7,11 +7,12 @@ import be_facebook.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -57,17 +58,50 @@ public class UserService {
         return userRepository.findByUsername(username)
                 .filter(user -> passwordEncoder.matches(rawPassword, user.getPassword()))
                 .map(user -> {
-                    Map<String, Object> claims = new HashMap<>();
-                    claims.put("userId", user.getId());
-                    claims.put("username", user.getUsername());
-                    claims.put("fullname", user.getFullName());
-                    claims.put("email", user.getEmail());
-                    claims.put("phonenumber", user.getPhoneNumber());
-                    claims.put("birthday", user.getDateOfBirth().toString());
-                    claims.put("profilepictureurl", user.getProfilePictureUrl());
-                    System.out.println(jwtService.generateToken(claims));
-                    return jwtService.generateToken(claims);
+//                    Map<String, Object> claims = new HashMap<>();
+//                    claims.put("userId", user.getId());
+//                    claims.put("username", user.getUsername());
+//                    claims.put("fullname", user.getFullName());
+//                    claims.put("email", user.getEmail());
+//                    claims.put("phonenumber", user.getPhoneNumber());
+//                    claims.put("birthday", user.getDateOfBirth().toString());
+//                    claims.put("profilepictureurl", user.getProfilePictureUrl());
+//                    System.out.println(jwtService.generateToken(claims));
+                    return jwtService.generateToken(user.getUsername());
                 });
+    }
+
+    public Optional<User> updateUserAvatar(String authHeader, String fileName) {
+        // 1. Lấy token từ header
+        String token = jwtService.extractTokenFromAuthHeader(authHeader);
+        if (token == null || !jwtService.isTokenValid(token)) {
+            return Optional.empty();
+        }
+
+        // 2. Lấy username từ token
+        String username = jwtService.extractUsername(token);
+        System.out.println("AuthHeader = " + authHeader);
+        System.out.println("Extracted token = " + token);
+        System.out.println("Username from token = " + username);
+
+        // 3. Tìm user theo username
+        return userRepository.findByUsername(username)
+                .map(user -> {
+                    // 4. Update avatar
+                    user.setProfilePictureUrl(fileName);
+                    // 5. Save DB
+                    return userRepository.save(user);
+                });
+    }
+
+
+    public Optional<User> loadUserProfile(String authHeader) {
+        String token = jwtService.extractTokenFromAuthHeader(authHeader);
+        if (token == null || !jwtService.isTokenValid(token)) {
+            return Optional.empty();
+        }
+        String username = jwtService.extractUsername(token);
+        return userRepository.findByUsername(username);
     }
 
 }

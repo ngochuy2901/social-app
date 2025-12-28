@@ -14,15 +14,15 @@ import retrofit2.http.Part
 import retrofit2.http.Query
 
 interface UserService {
-    @POST("/api/users/login")
+    @POST("users/login")
     fun login(@Body request: LoginRequest): Call<AuthResponse>
 
-    @POST("/api/users/register")
+    @POST("users/register")
     fun register(@Body user: User) : Call<User>
     //get all user
     @GET(value = "users") suspend fun getAllUsers() : Response<List<User>>
 
-    @POST("users/findbyfullname")
+    @POST("users/find_by_full_name")
     suspend fun findUserByFullName(@Query("fullName") fullName: String): Response<List<User>>
 
     @GET("users/{id}")
@@ -30,10 +30,10 @@ interface UserService {
 
 
     @GET("users/load_user_profile")
-    fun loadUserProfile() : User
+    suspend fun loadUserProfile(): Response<User>
 
     @Multipart
-    @POST("user/upload-avatar")
+    @POST("users/upload_avatar")
     suspend fun uploadAvatar(
         @Part avatar: MultipartBody.Part
     ): Response<String>

@@ -10,6 +10,7 @@ import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.facebook_mobile.R
 import com.facebook_mobile.adapter.PostAdapter
 import com.facebook_mobile.data.authentication.Auth
@@ -28,6 +29,7 @@ class HomeFragment : Fragment() {
     lateinit var postRepository: PostRepository
     lateinit var reactionRepository: ReactionRepository
     lateinit var auth: Auth
+    private lateinit var swipeRefresh: SwipeRefreshLayout
 //    fun fetchStoryView() {
 //        storyView.layoutManager = LinearLayoutManager(requireContext())
 //        storyView.layoutManager =
@@ -136,6 +138,11 @@ class HomeFragment : Fragment() {
         reactionRepository = ReactionRepository(RetrofitInstance.reactionService)
         postRepository = PostRepository(RetrofitInstance.postService)
         btnNewPost = view.findViewById<Button>(R.id.btn_new_post)
+        swipeRefresh = view.findViewById<SwipeRefreshLayout>(R.id.swipe_refresh)
+        swipeRefresh.setOnRefreshListener {
+            fetchPostView()
+            swipeRefresh.isRefreshing = false
+        }
 //        storyView = view.findViewById<RecyclerView>(R.id.recycleview_story)
 //        fetchStoryView()
         //đổ dữ liệu cho bài post
